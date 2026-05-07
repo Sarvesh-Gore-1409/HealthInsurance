@@ -15,7 +15,7 @@ mongoose.connect(process.env.MONGO_URI)
 const app = express();
 
 app.use(cors({
-  origin: "https://your-frontend-url.vercel.app"
+  origin: process.env.CLIENT_URL || "*"
 }));
 app.use(express.json());
 
