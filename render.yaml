@@ -16,13 +16,13 @@ services:
         value: 5000
 
   # Frontend Static Site
-  - type: static
+  - type: web
     name: ai-insurance-client
-    env: static
+    runtime: static
     plan: free
     rootDir: client
     buildCommand: npm install && npm run build
-    publishPath: dist
+    staticPublishPath: ./dist
     headers:
       - path: /*
         name: Cache-Control
